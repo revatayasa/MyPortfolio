@@ -4,297 +4,90 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Revata Yasa Lienardi</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="img/Icons/Home/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <style>
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-      margin-top: 3rem;
-    }
-    .project-card {
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: 12px;
-      overflow: hidden;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      background: #fff;
-    }
-    .project-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.1);
-    }
-    .project-thumb {
-      width: 100%;
-      height: 200px;
-      overflow: hidden;
-      background: #f5f5f3;
-    }
-    .project-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
-    .project-card:hover .project-thumb img {
-      transform: scale(1.04);
-    }
-    .project-body {
-      padding: 1.5rem;
-    }
-    .project-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem;
-      font-weight: 600;
-      margin: 0 0 0.5rem;
-    }
-    .project-desc {
-      font-size: 0.875rem;
-      color: #666;
-      line-height: 1.6;
-      margin: 0 0 1rem;
-    }
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 1.25rem;
-    }
-    .project-links {
-      display: flex;
-      gap: 0.75rem;
-    }
-    .project-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 0.45rem 1rem;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 500;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      letter-spacing: 0.02em;
-    }
-    .project-btn-primary {
-      background: #111;
-      color: #fff;
-      border: 1px solid #111;
-    }
-    .project-btn-primary:hover {
-      background: #333;
-      border-color: #333;
-    }
-    .project-btn-outline {
-      background: transparent;
-      color: #111;
-      border: 1px solid rgba(0,0,0,0.2);
-    }
-    .project-btn-outline:hover {
-      background: #f5f5f3;
-      border-color: #111;
-    }
-
-    /* ── TYPED ANIMATION ── */
-    .typed-cursor {
-      display: inline-block;
-      animation: blink 0.7s infinite;
-      font-weight: 300;
-      opacity: 1;
-    }
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-
-    /* ── HERO STATS ── */
-    .hero-stats {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      margin: 1.75rem 0 2rem;
-    }
-    .hero-stat {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-    .hero-stat-number {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: -0.02em;
-    }
-    .hero-stat-label {
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0.5;
-      font-family: 'DM Sans', sans-serif;
-    }
-    .hero-stat-divider {
-      width: 1px;
-      height: 36px;
-      background: currentColor;
-      opacity: 0.15;
-    }
-
-    /* ── PROFILE PHOTO ── */
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      border-radius: inherit;
-    }
-
-    /* ── LANGUAGE TOGGLE BUTTON ── */
-    #lang-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 0;
-      background: transparent;
-      border: 1.5px solid rgba(0, 0, 0, 0.18);
-      border-radius: 999px;
-      padding: 0;
-      cursor: pointer;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      overflow: hidden;
-      transition: border-color 0.2s ease;
-      height: 30px;
-      user-select: none;
-    }
-    #lang-toggle:hover {
-      border-color: rgba(0, 0, 0, 0.5);
-    }
-    #lang-toggle .lang-active {
-      background: #111;
-      color: #fff;
-      padding: 0 10px;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      border-radius: 999px;
-      transition: background 0.25s ease;
-    }
-    #lang-toggle .lang-inactive {
-      color: #555;
-      padding: 0 10px;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      transition: color 0.25s ease;
-    }
-    #lang-toggle:hover .lang-inactive {
-      color: #111;
-    }
-  </style>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <a href="#hero" class="nav-logo" data-i18n="nav-logo">Portfolio Saya</a>
-    <ul class="nav-links">
-      <li><a href="#about"      data-i18n="nav-about">Tentang</a></li>
-      <li><a href="#skills"     data-i18n="nav-skills">Keahlian</a></li>
-      <li><a href="#experience" data-i18n="nav-experience">Pengalaman</a></li>
-      <li><a href="#projects"   data-i18n="nav-projects">Proyek</a></li>
-      <li><a href="#contact"    data-i18n="nav-contact">Kontak</a></li>
-      <li>
-        <!-- Language Toggle Button -->
-        <button id="lang-toggle" onclick="toggleLang()" aria-label="Switch to English">
-          <span class="lang-active">IND</span>
-          <span class="lang-inactive">ENG</span>
-        </button>
-      </li>
-    </ul>
-  </nav>
+  <!-- ═════════ NAV ═════════ -->
+  <header class="site-header" id="site-header">
+    <a href="#hero" class="nav-logo" aria-label="Revata Yasa Lienardi">
+      <span class="nav-logo-mark" aria-hidden="true">R</span>
+    </a>
 
-  <!-- HERO -->
-  <section id="hero">
-    <div class="hero-bg-lines"></div>
-    <div class="hero-number">01</div>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+      <span></span><span></span><span></span>
+    </button>
 
-    <div class="hero-left reveal">
-      <p class="hero-eyebrow" data-i18n="hero-eyebrow">Selamat Datang</p>
-      <h1 class="hero-name" data-i18n="hero-name">Revata<br /><em>Yasa Lienardi</em></h1>
-      <p class="hero-tagline">
-        <span id="typed-text"></span><span class="typed-cursor">|</span>
-      </p>
-      <p class="hero-desc" data-i18n="hero-desc">
+    <nav id="nav-menu" class="nav-menu" aria-label="Utama">
+      <ul class="nav-links">
+        <li><a href="#about"      data-i18n="nav-about">Tentang Saya</a></li>
+        <li><a href="#skills"     data-i18n="nav-skills">Keahlian</a></li>
+        <li><a href="#experience" data-i18n="nav-experience">Pengalaman</a></li>
+        <li><a href="#projects"   data-i18n="nav-projects">Portofolio</a></li>
+        <li><a href="#contact"    class="nav-pill" data-i18n="nav-contact">Hubungi Saya</a></li>
+      </ul>
+      <button id="lang-toggle" type="button" aria-label="Switch to English">
+        <span class="lang-active">IND</span>
+        <span class="lang-inactive">ENG</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ═════════ HERO ═════════ -->
+    <section id="hero" class="hero">
+      <div class="hero-text">
+        <p class="hero-greeting" data-i18n="hero-greeting">Halo, saya</p>
+        <h1 class="hero-name">Revata Yasa Lienardi</h1>
+        <p class="hero-tagline"><span id="typed-text"></span><span class="typed-cursor" aria-hidden="true">|</span></p>
+
+        <ul class="social-list">
+          <li><a href="https://github.com/revatayasa" target="_blank" rel="noopener" aria-label="GitHub"><img src="img/Icons/Home/GithubSymbol.png" alt="" width="40" height="40" /></a></li>
+          <li><a href="https://www.linkedin.com/in/revata-yasa-lienardi-6ab153285/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="img/Icons/Home/LinkedinSymbol.png" alt="" width="40" height="40" /></a></li>
+          <li><a href="mailto:revatayasalienardi@gmail.com" aria-label="Email"><img src="img/Icons/Home/MailSymbol.png" alt="" width="37" height="37" /></a></li>
+        </ul>
+      </div>
+
+      <div class="hero-photo">
+        <img src="img/Profile/ProfilePict.png" alt="Foto profil Revata Yasa Lienardi" width="480" height="600" />
+      </div>
+    </section>
+
+    <!-- ═════════ INTRO STRIP (pengganti "IT Berries") ═════════ -->
+    <section class="intro" aria-label="Ringkasan">
+      <p class="intro-text" data-i18n="hero-desc">
         Saya seorang Web Developer yang berfokus membangun website yang tidak hanya
         terlihat bagus, tapi juga cepat, responsif, dan mudah digunakan. Di sini Anda
         bisa melihat perjalanan dan karya-karya saya.
       </p>
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <span class="hero-stat-number">2+</span>
-          <span class="hero-stat-label" data-i18n="hero-stat-exp">Tahun Pengalaman</span>
+      <div class="intro-stats">
+        <div class="stat">
+          <span class="stat-number">2+</span>
+          <span class="stat-label" data-i18n="hero-stat-exp">Tahun Pengalaman</span>
         </div>
-        <div class="hero-stat-divider"></div>
-        <div class="hero-stat">
-          <span class="hero-stat-number">5+</span>
-          <span class="hero-stat-label" data-i18n="hero-stat-proj">Proyek Selesai</span>
+        <div class="stat">
+          <span class="stat-number">5+</span>
+          <span class="stat-label" data-i18n="hero-stat-proj">Proyek Selesai</span>
         </div>
-        <div class="hero-stat-divider"></div>
-        <div class="hero-stat">
-          <span class="hero-stat-number">3</span>
-          <span class="hero-stat-label" data-i18n="hero-stat-lang">Bahasa</span>
+        <div class="stat">
+          <span class="stat-number">3</span>
+          <span class="stat-label" data-i18n="hero-stat-lang">Bahasa</span>
         </div>
       </div>
-      <div class="hero-ctas">
-        <a href="#contact" class="btn-primary" data-i18n="hero-cta-contact">Hubungi Saya</a>
-        <a href="#about"   class="btn-outline"  data-i18n="hero-cta-about">Pelajari Lebih</a>
-      </div>
-    </div>
+      <a href="#contact" class="btn btn-outline" data-i18n="hero-cta-contact">Hubungi Saya</a>
+    </section>
 
-    <div class="hero-right reveal" style="transition-delay: 0.2s">
-      <div class="photo-wrap">
-        <div class="photo-frame">
-          <img src="img/ProfilePict.png" alt="Foto Profil Revata Yasa Lienardi" />
-        </div>
-        <div class="photo-decor-1"></div>
-        <div class="photo-decor-2"></div>
-      </div>
-    </div>
-  </section>
+    <!-- ═════════ ABOUT ═════════ -->
+    <section id="about" class="section">
+      <h2 class="section-title">
+        <span class="visually-hidden" data-i18n="box-about">Tentang Saya</span>
+        <img class="section-title-art" src="img/Icons/AboutMe/AboutMeRectangle.png" alt="" width="404" height="107" />
+      </h2>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <p class="section-label" data-i18n="section-label-about">01 — Tentang Saya</p>
-    <h2 class="section-title"     data-i18n="section-title-about">Kenali <em>Lebih Jauh</em></h2>
-
-    <div class="about-grid">
-      <div class="about-facts reveal">
-        <div class="fact-row">
-          <span class="fact-label" data-i18n="fact-label-name">Nama Lengkap</span>
-          <span class="fact-value">Revata Yasa Lienardi</span>
-        </div>
-        <div class="fact-row">
-          <span class="fact-label" data-i18n="fact-label-born">Tempat, Tanggal Lahir</span>
-          <span class="fact-value" data-i18n="fact-value-born">Bandung, 30 September 2004</span>
-        </div>
-        <div class="fact-row">
-          <span class="fact-label" data-i18n="fact-label-domicile">Domisili</span>
-          <span class="fact-value" data-i18n="fact-value-domicile">Bandung, Jawa Barat</span>
-        </div>
-        <div class="fact-row">
-          <span class="fact-label" data-i18n="fact-label-edu">Pendidikan Terakhir</span>
-          <span class="fact-value">Universitas Katolik Parahyangan</span>
-        </div>
-        <div class="fact-row">
-          <span class="fact-label" data-i18n="fact-label-field">Bidang</span>
-          <span class="fact-value">Informatika</span>
-        </div>
-      </div>
-
-      <div class="about-text reveal" style="transition-delay: 0.15s">
+      <div class="about-text reveal">
         <p data-i18n="about-p1">
           Perkenalkan, saya <strong>Revata Yasa Lienardi</strong> — seorang Web Developer
           dengan keahlian mendalam di bidang UI/UX. Saya memiliki passion yang kuat terhadap
@@ -314,408 +107,267 @@
           keseimbangan dan terus berkembang sebagai pribadi maupun profesional.
         </p>
       </div>
-    </div>
-  </section>
+      <img class="section-separator" src="img/Icons/AboutMe/Separator.png" alt="" width="170" height="12" />
 
-  <!-- SKILLS -->
-  <section id="skills">
-    <p class="section-label" data-i18n="section-label-skills">02 — Keahlian</p>
-    <h2 class="section-title"     data-i18n="section-title-skills">Apa yang <em>Saya Kuasai</em></h2>
 
-    <div class="skills-grid">
-      <div class="skill-card reveal">
-        <span class="skill-icon">◈</span>
-        <h3 class="skill-name" data-i18n="skill-uiux-name">UI/UX Design</h3>
-        <p class="skill-desc"  data-i18n="skill-uiux-desc">Merancang antarmuka yang intuitif dan estetis, dengan fokus pada pengalaman pengguna yang mulus dan menyenangkan.</p>
-        <div class="skill-tags">
-          <span class="tag">Figma</span>
-          <span class="tag">Wireframing</span>
-          <span class="tag">Prototyping</span>
-        </div>
+      <!-- 3 poin (pengganti Design / Development / Maintenance di Figma) -->
+      <div class="focus-grid">
+        <article class="focus-item reveal">
+          <img src="img/Icons/AboutMe/Service1.png" alt="" width="61" height="64" />
+          <h3 data-i18n="skill-uiux-name">UI/UX Design</h3>
+          <p data-i18n="skill-uiux-desc">Merancang antarmuka yang intuitif dan estetis, dengan fokus pada pengalaman pengguna yang mulus dan menyenangkan.</p>
+        </article>
+        <article class="focus-item reveal">
+          <img src="img/Icons/AboutMe/Service2.png" alt="" width="69" height="70" />
+          <h3 data-i18n="skill-fe-name">Frontend Development</h3>
+          <p data-i18n="skill-fe-desc">Membangun tampilan website yang responsif dan interaktif dengan kode yang bersih dan terstruktur.</p>
+        </article>
+        <article class="focus-item reveal">
+          <img src="img/Icons/AboutMe/Service3.png" alt="" width="81" height="64" />
+          <h3 data-i18n="skill-web-name">Web Development</h3>
+          <p data-i18n="skill-web-desc">Mengembangkan website dari konsep hingga deployment, memastikan performa, keamanan, dan skalabilitas.</p>
+        </article>
       </div>
 
-      <div class="skill-card reveal" style="transition-delay: 0.1s">
-        <span class="skill-icon">◇</span>
-        <h3 class="skill-name" data-i18n="skill-fe-name">Frontend Development</h3>
-        <p class="skill-desc"  data-i18n="skill-fe-desc">Membangun tampilan website yang responsif dan interaktif dengan kode yang bersih dan terstruktur.</p>
-        <div class="skill-tags">
-          <span class="tag">HTML</span>
-          <span class="tag">CSS</span>
-          <span class="tag">JavaScript</span>
-        </div>
-      </div>
+    </section>
 
-      <div class="skill-card reveal" style="transition-delay: 0.2s">
-        <span class="skill-icon">○</span>
-        <h3 class="skill-name" data-i18n="skill-web-name">Web Development</h3>
-        <p class="skill-desc"  data-i18n="skill-web-desc">Mengembangkan website dari konsep hingga deployment, memastikan performa, keamanan, dan skalabilitas.</p>
-        <div class="skill-tags">
-          <span class="tag">React</span>
-          <span class="tag">Node.js</span>
-          <span class="tag">MySQL</span>
-        </div>
-      </div>
+    <!-- ═════════ SKILLS ═════════ -->
+    <section id="skills" class="section">
+      <h2 class="section-title">
+        <span class="visually-hidden" data-i18n="box-skills">Keahlian</span>
+        <img class="section-title-art" src="img/Icons/Skills/Skills.png" alt="" width="404" height="107" />
+      </h2>
 
-      <div class="skill-card reveal" style="transition-delay: 0.3s">
-        <span class="skill-icon">□</span>
-        <h3 class="skill-name" data-i18n="skill-resp-name">Responsive Design</h3>
-        <p class="skill-desc"  data-i18n="skill-resp-desc">Memastikan setiap website tampil sempurna di semua perangkat — desktop, tablet, maupun smartphone.</p>
-        <div class="skill-tags">
-          <span class="tag">Mobile First</span>
-          <span class="tag">CSS Grid</span>
-          <span class="tag">Flexbox</span>
-        </div>
-      </div>
+      <h3 class="skill-group-title" data-i18n="skills-using">Sedang digunakan</h3>
+      <ul class="skill-list">
+        <li class="skill-item reveal"><img src="img/Icons/Skills/HTML.svg"      alt="" width="48" height="48" /><span>HTML</span></li>
+        <li class="skill-item reveal"><img src="img/Icons/Skills/CSS.svg"       alt="" width="48" height="48" /><span>CSS</span></li>
+        <li class="skill-item reveal"><img src="img/Icons/Skills/JS.svg"        alt="" width="48" height="48" /><span>JavaScript</span></li>
+        <li class="skill-item reveal"><img src="img/Icons/Skills/REACT.svg"     alt="" width="48" height="48" /><span>React</span></li>
+        <li class="skill-item reveal"><img src="img/Icons/Skills/BOOTSTRAP.svg" alt="" width="48" height="48" /><span>Bootstrap</span></li>
+        <li class="skill-item reveal"><img src="img/Icons/Skills/TYPESCRIPT.png"   alt="" width="48" height="48" /><span>Typescript</span></li>
+        <li class="skill-item reveal"><img src="img/Icons/Skills/GIT.svg"       alt="" width="48" height="48" /><span>Git</span></li>
+        <li class="skill-item reveal"><img src="img/Icons/Home/GithubSymbol.png" alt="" width="40" height="40" /><span>GitHub</span></li>
+        <li class="skill-item reveal"><img src="img/Icons/Skills/FIGMA.svg"     alt="" width="48" height="48" /><span>Figma</span></li>
+      </ul>
 
-      <div class="skill-card reveal" style="transition-delay: 0.4s">
-        <span class="skill-icon">◉</span>
-        <h3 class="skill-name" data-i18n="skill-devops-name">DevOps</h3>
-        <p class="skill-desc"  data-i18n="skill-devops-desc">Mengelola proses deployment dan kolaborasi tim menggunakan GitHub untuk memastikan alur kerja yang terorganisir dan efisien.</p>
-        <div class="skill-tags">
-          <span class="tag">GitHub</span>
-          <span class="tag">Git</span>
-          <span class="tag">Version Control</span>
-        </div>
-      </div>
+      <h3 class="skill-group-title" data-i18n="skills-learning">Sedang dipelajari</h3>
+      <ul class="skill-list">
+        <li class="skill-item reveal"><img src="img/Icons/Skills/NODEJS.png"     alt="" width="48" height="48" /><span>Node.js</span></li>
+        <li class="skill-item reveal"><img src="img/Icons/Skills/mysql.svg" alt="" width="60" height="60" /><span>MySQL</span></li>
+        <li class="skill-item reveal"><img src="img/Icons/Skills/postgresql.svg" alt="" width="48" height="48" /><span>PostgreSQL</span></li>
+      </ul>
 
-      <div class="skill-card reveal" style="transition-delay: 0.5s">
-        <span class="skill-icon">▣</span>
-        <h3 class="skill-name" data-i18n="skill-ms-name">Microsoft Office</h3>
-        <p class="skill-desc"  data-i18n="skill-ms-desc">Mahir mengoperasikan berbagai aplikasi Microsoft Office untuk kebutuhan dokumentasi, analisis data, dan presentasi profesional.</p>
-        <div class="skill-tags">
-          <span class="tag">Word</span>
-          <span class="tag">Excel</span>
-          <span class="tag">PowerPoint</span>
-        </div>
-      </div>
+      <h3 class="skill-group-title" data-i18n="skills-other">Keahlian lain</h3>
+      <ul class="skill-list">
+        <li class="skill-item reveal"><img src="img/Icons/Skills/word.svg" alt="" width="48" height="48" /><span>Word</span></li>
+        <li class="skill-item reveal"><img src="img/Icons/Skills/excel.svg" alt="" width="48" height="48" /><span>Excel</span></li>
+        <li class="skill-item reveal"><img src="img/Icons/Skills/powerpoint.svg" alt="" width="48" height="48" /><span>Powerpoint</span></li>
+        <li class="skill-item reveal"><img src="img/Icons/Skills/flag-id.svg" alt="" width="48" height="48" /><span data-i18n="skill-lang-tag-2">Indonesia</span></li>
+        <li class="skill-item reveal"><img src="img/Icons/Skills/English.svg" alt="" width="48" height="48" /><span data-i18n="skill-lang-tag-2">Inggris</span></li>
+        <li class="skill-item reveal"><img src="img/Icons/Skills/flag-cn.svg" alt="" width="48" height="48" /><span data-i18n="skill-lang-tag-3">Mandarin</span></li>
+      </ul>
+    </section>
 
-      <div class="skill-card reveal" style="transition-delay: 0.6s">
-        <span class="skill-icon">◎</span>
-        <h3 class="skill-name" data-i18n="skill-lang-name">Multibahasa</h3>
-        <p class="skill-desc"  data-i18n="skill-lang-desc">Mampu berkomunikasi secara profesional dalam tiga bahasa, memudahkan kolaborasi dengan klien dan tim dari berbagai latar belakang.</p>
-        <div class="skill-tags">
-          <span class="tag" data-i18n="skill-lang-tag-1">Indonesia</span>
-          <span class="tag" data-i18n="skill-lang-tag-2">Inggris</span>
-          <span class="tag" data-i18n="skill-lang-tag-3">Mandarin</span>
-        </div>
-      </div>
-    </div>
-  </section>
+    <!-- ═════════ EXPERIENCE (tidak ada di Figma, dipertahankan) ═════════ -->
+    <section id="experience" class="section">
+      <h2 class="section-title"><span data-i18n="box-exp">Pengalaman</span></h2>
 
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <p class="section-label" data-i18n="section-label-exp">03 — Pengalaman</p>
-    <h2 class="section-title"     data-i18n="section-title-exp">Rekam <em>Jejak</em></h2>
-
-    <div class="exp-list">
-      <div class="exp-item reveal">
-        <div class="exp-period">2023 — Sekarang</div>
-        <div>
-          <h3 class="exp-role"    data-i18n="exp1-role">Frontend Developer</h3>
-          <p class="exp-company"  data-i18n="exp1-company">Freelance</p>
-          <p class="exp-desc"     data-i18n="exp1-desc">Membangun tampilan website yang responsif, interaktif, dan ramah pengguna menggunakan HTML, CSS, JavaScript, dan React. Berkolaborasi dengan klien untuk mengubah desain menjadi antarmuka yang fungsional dan estetis.</p>
-        </div>
-      </div>
-
-      <div class="exp-item reveal">
-        <div class="exp-period">2023 — Sekarang</div>
-        <div>
-          <h3 class="exp-role"    data-i18n="exp2-role">UI/UX Designer</h3>
-          <p class="exp-company"  data-i18n="exp2-company">Freelance</p>
-          <p class="exp-desc"     data-i18n="exp2-desc">Merancang antarmuka pengguna yang intuitif dan estetis menggunakan Figma, mulai dari wireframe hingga prototipe interaktif. Berfokus pada pengalaman pengguna yang mulus dan desain yang konsisten di semua perangkat.</p>
-        </div>
-      </div>
-
-      <div class="exp-item reveal">
-        <div class="exp-period">2023 — Sekarang</div>
-        <div>
-          <h3 class="exp-role"    data-i18n="exp3-role">Freelance Digital Assistant</h3>
-          <p class="exp-company"  data-i18n="exp3-company">Self-Employed</p>
-          <p class="exp-desc"     data-i18n="exp3-desc">Memberikan layanan freelance seperti data entry, pengelolaan database, serta dukungan digital untuk pembuatan dan pengelolaan website. Bekerja secara mandiri untuk membantu klien menyelesaikan tugas administrasi dan kebutuhan teknis secara efisien.</p>
-        </div>
-      </div>
-
-      <div class="exp-item reveal">
-        <div class="exp-period">2019 — 2022</div>
-        <div>
-          <h3 class="exp-role"    data-i18n="exp4-role">Chief Operational Officer</h3>
-          <p class="exp-company"  data-i18n="exp4-company">SideWLK</p>
-          <p class="exp-desc"     data-i18n="exp4-desc">Mengawasi dan mengelola seluruh operasional brand clothing SideWLK, termasuk manajemen stok, pengelolaan pesanan, dan koordinasi dengan supplier. Melakukan analisis tren fashion untuk menentukan produk yang sesuai dengan permintaan pasar serta melakukan outreach dan presentasi produk kepada calon pelanggan untuk meningkatkan awareness dan penjualan brand.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <p class="section-label" data-i18n="section-label-projects">04 — Proyek</p>
-    <h2 class="section-title"     data-i18n="section-title-projects">Karya <em>Nyata</em></h2>
-
-    <div class="projects-grid">
-
-      <div class="project-card reveal">
-        <div class="project-thumb">
-          <img src="img/kasih-paramitha.png" alt="Kasih Paramitha School" />
-        </div>
-        <div class="project-body">
-          <h3 class="project-title" data-i18n="proj1-title">Kasih Paramitha School</h3>
-          <p class="project-desc"   data-i18n="proj1-desc">Website resmi sekolah Kasih Paramitha yang menampilkan informasi akademik, galeri kegiatan, dan informasi kegiatan terbaru dari sekolah Kasih Paramitha</p>
-          <div class="project-tags">
-            <span class="tag">HTML</span>
-            <span class="tag">CSS</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">PostgreSQL</span>
+      <div class="exp-list">
+        <article class="exp-item reveal">
+          <p class="exp-period" data-i18n="exp0-period">2026 — Sekarang</p>
+          <div>
+            <h3 class="exp-role" data-i18n="exp0-role">Coding &amp; GenAI Educator</h3>
+            <p class="exp-company"><span data-i18n="exp0-company">BrightCHAMPS</span> · <span data-i18n="exp0-location">Remote</span></p>
+            <p class="exp-desc" data-i18n="exp0-desc">Mengajar coding dan Generative AI kepada siswa secara remote.</p>
           </div>
-          <div class="project-links">
-            <a href="https://kasihparamithaschool.sch.id" target="_blank" class="project-btn project-btn-primary">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              <span data-i18n="btn-demo">Lihat Demo</span>
-            </a>
-            <a href="https://github.com/ahengg/kasihparamithaschool" target="_blank" class="project-btn project-btn-outline">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-              GitHub
-            </a>
+        </article>
+
+        <article class="exp-item reveal">
+          <p class="exp-period">2023 — Sekarang</p>
+          <div>
+            <h3 class="exp-role"   data-i18n="exp1-role">Frontend Developer</h3>
+            <p  class="exp-company" data-i18n="exp1-company">Freelance</p>
+            <p  class="exp-desc"    data-i18n="exp1-desc">Membangun tampilan website yang responsif, interaktif, dan ramah pengguna menggunakan HTML, CSS, JavaScript, dan React. Berkolaborasi dengan klien untuk mengubah desain menjadi antarmuka yang fungsional dan estetis.</p>
           </div>
-        </div>
+        </article>
+
+        <article class="exp-item reveal">
+          <p class="exp-period">2023 — Sekarang</p>
+          <div>
+            <h3 class="exp-role"   data-i18n="exp2-role">UI/UX Designer</h3>
+            <p  class="exp-company" data-i18n="exp2-company">Freelance</p>
+            <p  class="exp-desc"    data-i18n="exp2-desc">Merancang antarmuka pengguna yang intuitif dan estetis menggunakan Figma, mulai dari wireframe hingga prototipe interaktif. Berfokus pada pengalaman pengguna yang mulus dan desain yang konsisten di semua perangkat.</p>
+          </div>
+        </article>
+
+        <article class="exp-item reveal">
+          <p class="exp-period">2023 — Sekarang</p>
+          <div>
+            <h3 class="exp-role"   data-i18n="exp3-role">Freelance Digital Assistant</h3>
+            <p  class="exp-company" data-i18n="exp3-company">Self-Employed</p>
+            <p  class="exp-desc"    data-i18n="exp3-desc">Memberikan layanan freelance seperti data entry, pengelolaan database, serta dukungan digital untuk pembuatan dan pengelolaan website. Bekerja secara mandiri untuk membantu klien menyelesaikan tugas administrasi dan kebutuhan teknis secara efisien.</p>
+          </div>
+        </article>
+
+        <article class="exp-item reveal">
+          <p class="exp-period">2019 — 2022</p>
+          <div>
+            <h3 class="exp-role"   data-i18n="exp4-role">Chief Operational Officer</h3>
+            <p  class="exp-company" data-i18n="exp4-company">SideWLK</p>
+            <p  class="exp-desc"    data-i18n="exp4-desc">Mengawasi dan mengelola seluruh operasional brand clothing SideWLK, termasuk manajemen stok, pengelolaan pesanan, dan koordinasi dengan supplier. Melakukan analisis tren fashion untuk menentukan produk yang sesuai dengan permintaan pasar serta melakukan outreach dan presentasi produk kepada calon pelanggan untuk meningkatkan awareness dan penjualan brand.</p>
+          </div>
+        </article>
       </div>
+    </section>
 
-      <div class="project-card reveal" style="transition-delay: 0.15s">
-        <div class="project-thumb">
-          <img src="img/burger.png" alt="Website Restoran Burger" />
-        </div>
-        <div class="project-body">
-          <h3 class="project-title" data-i18n="proj2-title">Website Restoran Burger</h3>
-          <p class="project-desc"   data-i18n="proj2-desc">Website restoran burger yang menampilkan menu interaktif, sistem pemesanan online, serta desain yang menarik dan ramah pengguna di semua perangkat.</p>
-          <div class="project-tags">
-            <span class="tag">React</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">MySQL</span>
-          </div>
-          <div class="project-links">
-            <a href="https://revatayasa.github.io/Burger/" target="_blank" class="project-btn project-btn-primary">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              <span data-i18n="btn-demo">Lihat Demo</span>
-            </a>
-            <a href="https://github.com/revatayasa/Burger" target="_blank" class="project-btn project-btn-outline">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-              GitHub
-            </a>
-          </div>
-        </div>
-      </div>
+    <!-- ═════════ PROJECTS ═════════ -->
+    <section id="projects" class="section">
+      <h2 class="section-title"><span data-i18n="box-projects">Proyek</span></h2>
 
-      <div class="project-card reveal" style="transition-delay: 0.30s">
-        <div class="project-thumb">
-          <img src="img/tech-mart.png" alt="TechMart" />
-        </div>
-        <div class="project-body">
-          <h3 class="project-title" data-i18n="proj3-title">TechMart</h3>
-          <p class="project-desc"   data-i18n="proj3-desc">Aplikasi e-commerce toko teknologi berbasis React yang menampilkan produk-produk elektronik dengan UI modern, fitur filter produk, dan pengalaman belanja yang nyaman.</p>
-          <div class="project-tags">
-            <span class="tag">React</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">CSS</span>
-            <span class="tag">Vite</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/revatayasa/TechMart" target="_blank" class="project-btn project-btn-outline">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-              GitHub
-            </a>
-          </div>
-        </div>
-      </div>
+      <div class="projects-grid">
 
-      <div class="project-card reveal" style="transition-delay: 0.45s">
-        <div class="project-thumb">
-          <img src="img/weather-app.png" alt="Weather App" />
-        </div>
-        <div class="project-body">
-          <h3 class="project-title" data-i18n="proj4-title">Weather App</h3>
-          <p class="project-desc"   data-i18n="proj4-desc">Aplikasi cuaca real-time berbasis React yang menampilkan informasi cuaca terkini berdasarkan lokasi pengguna, dibangun sebagai proyek pembelajaran untuk mendalami React dan integrasi API.</p>
-          <div class="project-tags">
-            <span class="tag">React</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">CSS</span>
-            <span class="tag">API</span>
+        <article class="project-card reveal">
+          <div class="project-thumb">
+            <img src="img/Projects/kasih-paramitha.png" alt="Tampilan website Kasih Paramitha School" loading="lazy" />
           </div>
-          <div class="project-links">
-            <a href="https://github.com/revatayasa/Weather-App" target="_blank" class="project-btn project-btn-outline">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-              GitHub
-            </a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <p class="section-label" data-i18n="section-label-contact">05 — Kontak</p>
-    <h2 class="section-title"     data-i18n="section-title-contact">Mari <em>Terhubung</em></h2>
-
-    <div class="contact-inner">
-      <div class="reveal">
-        <p class="contact-intro" data-i18n="contact-intro">
-          Saya selalu terbuka untuk peluang baru, kolaborasi, atau sekadar berdiskusi.
-          Jangan ragu untuk menghubungi saya melalui salah satu saluran berikut.
-        </p>
-        <div class="contact-links">
-          <a href="mailto:revatayasalienardi@gmail.com" class="contact-link">
-            <div class="contact-link-icon">✉</div>
-            <div>
-              <div class="contact-link-type" data-i18n="contact-type-email">Email</div>
-              revatayasalienardi@gmail.com
+          <div class="project-body">
+            <h3 class="project-title" data-i18n="proj1-title">Kasih Paramitha School</h3>
+            <p class="project-desc" data-i18n="proj1-desc">Website resmi sekolah Kasih Paramitha yang menampilkan informasi akademik, galeri kegiatan, dan informasi kegiatan terbaru dari sekolah Kasih Paramitha</p>
+            <ul class="project-tags">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PostgreSQL</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://kasihparamithaschool.sch.id" target="_blank" rel="noopener" class="btn btn-primary"><span data-i18n="btn-demo">Lihat Demo</span></a>
+              <a href="https://github.com/ahengg/kasihparamithaschool" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
             </div>
-          </a>
-          <a href="tel:+6282152555898" class="contact-link">
-            <div class="contact-link-icon">☎</div>
-            <div>
-              <div class="contact-link-type" data-i18n="contact-type-phone">Telepon</div>
-              +62 821-5255-5898
-            </div>
-          </a>
-          <a href="https://www.linkedin.com/in/revata-yasa-lienardi-6ab153285/" target="_blank" class="contact-link">
-            <div class="contact-link-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-              </svg>
-            </div>
-            <div>
-              <div class="contact-link-type">LinkedIn</div>
-              https://www.linkedin.com/in/revata-yasa-lienardi-6ab153285/
-            </div>
-          </a>
-          <a href="https://github.com/revatayasa" target="_blank" class="contact-link">
-            <div class="contact-link-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-              </svg>
-            </div>
-            <div>
-              <div class="contact-link-type">GitHub</div>
-              https://github.com/revatayasa
-            </div>
-          </a>
-        </div>
-      </div>
+          </div>
+        </article>
 
-      <div class="contact-form reveal" style="transition-delay: 0.15s">
-        <div class="form-group">
-          <label class="form-label" data-i18n="form-label-name">Nama Anda</label>
-          <input type="text" class="form-input" id="form-name" placeholder="Masukkan nama Anda" />
-        </div>
-        <div class="form-group">
-          <label class="form-label" data-i18n="form-label-email">Email</label>
-          <input type="email" class="form-input" id="form-email" placeholder="email@domain.com" />
-        </div>
-        <div class="form-group">
-          <label class="form-label" data-i18n="form-label-message">Pesan</label>
-          <textarea class="form-textarea" id="form-message" placeholder="Tuliskan pesan Anda di sini..."></textarea>
-        </div>
-        <button class="btn-primary" id="btn-send" type="button" data-i18n="btn-send">Kirim Pesan</button>
-      </div>
-    </div>
-  </section>
+        <article class="project-card reveal">
+          <div class="project-thumb">
+            <img src="img/Projects/burger.png" alt="Tampilan website restoran burger" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <h3 class="project-title" data-i18n="proj2-title">Website Restoran Burger</h3>
+            <p class="project-desc" data-i18n="proj2-desc">Website restoran burger yang menampilkan menu interaktif, sistem pemesanan online, serta desain yang menarik dan ramah pengguna di semua perangkat.</p>
+            <ul class="project-tags">
+              <li>React</li><li>Node.js</li><li>MySQL</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://revatayasa.github.io/Burger/" target="_blank" rel="noopener" class="btn btn-primary"><span data-i18n="btn-demo">Lihat Demo</span></a>
+              <a href="https://github.com/revatayasa/Burger" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+            </div>
+          </div>
+        </article>
 
-  <!-- FOOTER -->
-  <footer>
-    <span class="footer-copy" data-i18n="footer-copy">© 2026 — Hak cipta dilindungi</span>
-    <span class="footer-name">Revata Yasa Lienardi</span>
+        <article class="project-card reveal">
+          <div class="project-thumb">
+            <img src="img/Projects/tech-mart.png" alt="Tampilan aplikasi TechMart" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <h3 class="project-title" data-i18n="proj3-title">TechMart</h3>
+            <p class="project-desc" data-i18n="proj3-desc">Aplikasi e-commerce toko teknologi berbasis React yang menampilkan produk-produk elektronik dengan UI modern, fitur filter produk, dan pengalaman belanja yang nyaman.</p>
+            <ul class="project-tags">
+              <li>React</li><li>JavaScript</li><li>CSS</li><li>Vite</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/revatayasa/TechMart" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-thumb">
+            <img src="img/Projects/weather-app.png" alt="Tampilan aplikasi Weather App" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <h3 class="project-title" data-i18n="proj4-title">Weather App</h3>
+            <p class="project-desc" data-i18n="proj4-desc">Aplikasi cuaca real-time berbasis React yang menampilkan informasi cuaca terkini berdasarkan lokasi pengguna, dibangun sebagai proyek pembelajaran untuk mendalami React dan integrasi API.</p>
+            <ul class="project-tags">
+              <li>React</li><li>JavaScript</li><li>CSS</li><li>API</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/revatayasa/Weather-App" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="projects-more" data-i18n="projects-more">Dan masih banyak lagi yang akan datang!</p>
+    </section>
+
+    <!-- ═════════ CONTACT ═════════ -->
+    <section id="contact" class="section">
+      <h2 class="section-title"><span data-i18n="box-contact">Kontak</span></h2>
+
+      <p class="contact-intro" data-i18n="contact-intro">
+        Saya selalu terbuka untuk peluang baru, kolaborasi, atau sekadar berdiskusi.
+        Jangan ragu untuk menghubungi saya melalui salah satu saluran berikut.
+      </p>
+
+      <div class="contact-layout">
+        <ul class="contact-links">
+          <li>
+            <a href="mailto:revatayasalienardi@gmail.com" class="contact-link">
+              <img src="img/Icons/Home/MailSymbol.png" alt="" width="37" height="37" />
+              <span><small data-i18n="contact-type-email">Email</small>revatayasalienardi@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a href="tel:+6282152555898" class="contact-link">
+              <span class="contact-symbol" aria-hidden="true">☎</span>
+              <span><small data-i18n="contact-type-phone">Telepon</small>+62 821-5255-5898</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/revata-yasa-lienardi-6ab153285/" target="_blank" rel="noopener" class="contact-link">
+              <img src="img/Icons/Home/LinkedinSymbol.png" alt="" width="40" height="40" />
+              <span><small>LinkedIn</small>revata-yasa-lienardi</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/revatayasa" target="_blank" rel="noopener" class="contact-link">
+              <img src="img/Icons/Home/GithubSymbol.png" alt="" width="40" height="40" />
+              <span><small>GitHub</small>github.com/revatayasa</span>
+            </a>
+          </li>
+        </ul>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="form-name" data-i18n="form-label-name">Nama Anda</label>
+            <input type="text" id="form-name" autocomplete="name" placeholder="Masukkan nama Anda" />
+          </div>
+          <div class="form-group">
+            <label for="form-email" data-i18n="form-label-email">Email</label>
+            <input type="email" id="form-email" autocomplete="email" placeholder="email@domain.com" />
+          </div>
+          <div class="form-group">
+            <label for="form-message" data-i18n="form-label-message">Pesan</label>
+            <textarea id="form-message" rows="5" placeholder="Tuliskan pesan Anda di sini..."></textarea>
+          </div>
+          <button class="btn btn-primary" id="btn-send" type="submit" data-i18n="btn-send">Kirim Pesan</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═════════ FOOTER ═════════ -->
+  <footer class="site-footer">
+    <ul class="social-list">
+      <li><a href="https://github.com/revatayasa" target="_blank" rel="noopener" aria-label="GitHub"><img src="img/Icons/Home/GithubSymbol.png" alt="" width="40" height="40" /></a></li>
+      <li><a href="https://www.linkedin.com/in/revata-yasa-lienardi-6ab153285/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="img/Icons/Home/LinkedinSymbol.png" alt="" width="40" height="40" /></a></li>
+      <li><a href="mailto:revatayasalienardi@gmail.com" aria-label="Email"><img src="img/Icons/Home/MailSymbol.png" alt="" width="37" height="37" /></a></li>
+    </ul>
+    <p class="footer-copy"><span data-i18n="footer-copy">© 2026 — Hak cipta dilindungi</span> · Revata Yasa Lienardi</p>
   </footer>
 
-  <script src="js/main.js"></script>
+  <!-- Urutan penting: lang.js dulu, lalu EmailJS, lalu main.js -->
   <script src="js/lang.js"></script>
-  <!-- EmailJS -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script>
-    emailjs.init("NphLQ7kHBfUfaqUfJ");
-  </script>
-  <script>
-    // ── Typed Animation (integrated with lang.js) ──────────────
-    let typedPhrases = ["Frontend Developer", "UI/UX Enthusiast", "Web Developer", "React & Node.js"];
-    let phraseIndex  = 0;
-    let charIndex    = 0;
-    let isDeleting   = false;
-    let typedTimer   = null;
-    const typedEl    = document.getElementById("typed-text");
-
-    function type() {
-      const current = typedPhrases[phraseIndex];
-      typedEl.textContent = isDeleting
-        ? current.substring(0, charIndex - 1)
-        : current.substring(0, charIndex + 1);
-
-      isDeleting ? charIndex-- : charIndex++;
-
-      let delay = isDeleting ? 60 : 100;
-
-      if (!isDeleting && charIndex === current.length) {
-        delay = 1800;
-        isDeleting = true;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        phraseIndex = (phraseIndex + 1) % typedPhrases.length;
-        delay = 300;
-      }
-
-      typedTimer = setTimeout(type, delay);
-    }
-
-    // Allow lang.js to restart typed animation with new phrases
-    window._restartTyped = function(newPhrases) {
-      clearTimeout(typedTimer);
-      typedPhrases = newPhrases;
-      phraseIndex  = 0;
-      charIndex    = 0;
-      isDeleting   = false;
-      typedEl.textContent = "";
-      typedTimer = setTimeout(type, 400);
-    };
-
-    setTimeout(type, 800);
-  </script>
-
-  <script>
-    // ── EmailJS Contact Form ───────────────────────────────────
-    document.getElementById("btn-send").addEventListener("click", function () {
-      const name    = document.getElementById("form-name").value.trim();
-      const email   = document.getElementById("form-email").value.trim();
-      const message = document.getElementById("form-message").value.trim();
-
-      if (!name || !email || !message) {
-        alert("Harap isi semua field terlebih dahulu.");
-        return;
-      }
-
-      const btn = document.getElementById("btn-send");
-      btn.disabled = true;
-      btn.textContent = "Mengirim...";
-
-      emailjs.send("service_2h8cawi", "template_79h159m", {
-        from_name:  name,
-        from_email: email,
-        message:    message,
-        to_name:    "Revata",
-        title:      "Portfolio Contact Form",
-      })
-      .then(() => {
-        alert("✅ Pesan berhasil dikirim! Terima kasih, " + name + ".");
-        document.getElementById("form-name").value    = "";
-        document.getElementById("form-email").value   = "";
-        document.getElementById("form-message").value = "";
-      })
-      .catch((err) => {
-        console.error("EmailJS error:", err);
-        alert("❌ Gagal mengirim pesan. Coba lagi nanti.");
-      })
-      .finally(() => {
-        btn.disabled = false;
-        btn.textContent = "Kirim Pesan";
-      });
-    });
-  </script>
+  <script src="js/main.js"></script>
 </body>
-</html> 
+</html>
